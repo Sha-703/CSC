@@ -1,1 +1,9 @@
-node_modules/.next/out/
+# Dependencies
+node_modules/
+
+# Next.js build artifacts
+.next/
+out/
+
+# Production
+package-lock.json
