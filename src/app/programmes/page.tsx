@@ -28,7 +28,7 @@ export default function ProgrammesPage() {
             </Link>
           ))}
         </div>
-      </Section>
+      </Container>
     </section>
   );
 }
