@@ -14,7 +14,7 @@ export default function ProgrammesPage() {
         <h1 className="text-3xl font-bold mb-6">Programmes</h1>
         {programs.map((p) => (
           <div key={p.id} className="card-surface p-6 mb-6">
-            <Badge tone="red">{p.eyebrow}</Badge>
+            <Badge>{p.eyebrow}</Badge>
             <h2 className="text-2xl font-bold mb-3">{p.title}</h2>
             <p className="text-muted">{p.description}</p>
             <p className="text-sm">{p.duration}</p>
