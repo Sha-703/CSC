@@ -177,6 +177,7 @@
       "description": "Présentation du club et des activités."
     }
   ],
+  "pastEvents": [],
   "projects": [
     {
       "name": "Site du CSC",

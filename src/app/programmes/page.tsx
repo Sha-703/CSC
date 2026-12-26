@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Badge, ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { programs } from "@/content/site";
 
