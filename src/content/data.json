@@ -1,0 +1,534 @@
+{
+  "site": {
+    "name": "CSC",
+    "fullName": "Computer Science Club",
+    "subtitle": "Club des Sciences Informatiques",
+    "school": "ISP Mbanza Ngungu",
+    "tagline": "Toutes les sciences informatiques, un seul club.",
+    "baseline": "Le club des informaticiens de l'ISP Mbanza Ngungu : un espace pour explorer, pratiquer et partager tous les domaines de l'informatique.",
+    "description": "CSC — Computer Science Club (Club des Sciences Informatiques) réunit les étudiants et passionnés d'informatique de l'ISP Mbanza Ngungu. Développement, réseaux, cybersécurité, systèmes, bases de données, matériel, data ou bureautique : toutes les branches de l'informatique ont leur place ici.",
+    "location": "Mbanza Ngungu, RDC",
+    "contactEmail": "contact@csc-isp-mbanza.org",
+    "whatsappNumber": "",
+    "whatsappGroup": "https://chat.whatsapp.com/L5tCGvudwSY36ImCXatxac",
+    "socials": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/"
+      }
+    ]
+  },
+  "navigation": [
+    {
+      "href": "/",
+      "label": "Accueil"
+    },
+    {
+      "href": "/club",
+      "label": "Le club"
+    },
+    {
+      "href": "/domaines",
+      "label": "Domaines"
+    },
+    {
+      "href": "/programmes",
+      "label": "Programmes"
+    },
+    {
+      "href": "/evenements",
+      "label": "Événements"
+    },
+    {
+      "href": "/projets",
+      "label": "Projets"
+    },
+    {
+      "href": "/equipe",
+      "label": "Équipe"
+    },
+    {
+      "href": "/rejoindre",
+      "label": "Rejoindre"
+    },
+    {
+      "href": "/identite",
+      "label": "Identité"
+    }
+  ],
+  "skillsMarquee": [
+    "Développement web & mobile",
+    "Réseaux & télécoms",
+    "Cybersécurité",
+    "Maintenance PC & matériel",
+    "Bases de données",
+    "Systèmes & Linux",
+    "Cloud & serveurs",
+    "Intelligence artificielle",
+    "Data & analyse",
+    "Bureautique avancée",
+    "Algorithmique",
+    "Électronique & IoT"
+  ],
+  "commitments": [
+    {
+      "value": "9",
+      "label": "Domaines",
+      "detail": "De la maintenance PC au développement logiciel"
+    },
+    {
+      "value": "4",
+      "label": "Formats",
+      "detail": "Ateliers, laboratoire, mentorat et défis"
+    },
+    {
+      "value": "100%",
+      "label": "Pratique",
+      "detail": "Manipulations et projets concrets"
+    }
+  ],
+  "pillars": [
+    {
+      "number": "01",
+      "title": "Explorer",
+      "text": "Découvrir tous les domaines de l'informatique — logiciel, réseaux, sécurité, matériel, données — avant de choisir sa spécialité.",
+      "tags": [
+        "Découverte",
+        "Veille",
+        "Conférences"
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Pratiquer",
+      "text": "Manipuler de vrais outils : monter un réseau, sécuriser un système, réparer un PC, concevoir une base de données ou créer une application.",
+      "tags": [
+        "Ateliers",
+        "Laboratoire",
+        "Projets"
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Partager",
+      "text": "S'entraider entre étudiants, aider les débutants, documenter ce qu'on apprend et représenter l'informatique à l'ISP Mbanza Ngungu.",
+      "tags": [
+        "Mentorat",
+        "Entraide",
+        "Communauté"
+      ]
+    }
+  ],
+  "values": [
+    {
+      "title": "Toute l'informatique",
+      "text": "Le club n'est pas réservé aux programmeurs : réseaux, sécurité, systèmes, matériel, data, bureautique et développement ont la même place."
+    },
+    {
+      "title": "Apprendre en faisant",
+      "text": "Moins de théorie figée, plus de manipulations. On branche, on configure, on teste, on répare et on documente."
+    },
+    {
+      "title": "Entraide & respect",
+      "text": "On explique sans juger, on s'aide entre niveaux et on partage ses astuces pour que chacun progresse plus vite."
+    },
+    {
+      "title": "Ouvert à tous",
+      "text": "Aucun diplôme ni niveau minimum : la curiosité suffit. Débutant ou déjà expérimenté, il y a une place pour toi."
+    }
+  ],
+  "domains": [
+    {
+      "name": "Développement logiciel & web",
+      "icon": "code",
+      "summary": "Créer des sites, des applications mobiles et des programmes utiles, du premier script au projet complet.",
+      "activities": [
+        "HTML, CSS, JavaScript, Next.js",
+        "Python & Java",
+        "Applications Android",
+        "Git & travail en équipe"
+      ],
+      "level": "Débutant → Avancé"
+    },
+    {
+      "name": "Réseaux & télécommunications",
+      "icon": "network",
+      "summary": "Comprendre et installer les réseaux : adressage IP, Wi-Fi, switchs, routeurs et dépannage de connexion.",
+      "activities": [
+        "TCP/IP, DNS, DHCP",
+        "Câblage et configuration de switchs",
+        "Partage de connexion & Wi-Fi",
+        "Diagnostic réseau (ping, tracert, Wireshark)"
+      ],
+      "level": "Tous niveaux"
+    },
+    {
+      "name": "Cybersécurité",
+      "icon": "shield",
+      "summary": "Protéger les systèmes, les comptes et les données ; comprendre les attaques pour mieux s'en défendre.",
+      "activities": [
+        "Mots de passe & authentification",
+        "Phishing et hygiène numérique",
+        "Pare-feu et mise à jour",
+        "Initiation aux tests d'intrusion éthiques"
+      ],
+      "level": "Débutant → Avancé"
+    },
+    {
+      "name": "Systèmes & administration",
+      "icon": "server",
+      "summary": "Installer, configurer et maintenir des ordinateurs et des serveurs, sous Windows, Linux ou macOS.",
+      "activities": [
+        "Installation d'OS & drivers",
+        "Ligne de commande Linux",
+        "Gestion des utilisateurs & permissions",
+        "Sauvegardes et restauration"
+      ],
+      "level": "Tous niveaux"
+    },
+    {
+      "name": "Bases de données",
+      "icon": "database",
+      "summary": "Organiser, interroger et protéger les données : modélisation, SQL et administration de base.",
+      "activities": [
+        "Modélisation relationnelle",
+        "Requêtes SQL",
+        "PostgreSQL / MySQL / SQLite",
+        "Sécurité et sauvegardes"
+      ],
+      "level": "Intermédiaire"
+    },
+    {
+      "name": "Matériel & maintenance PC",
+      "icon": "cpu",
+      "summary": "Connaître les composants, assembler, réparer et optimiser un ordinateur ou un téléphone.",
+      "activities": [
+        "Composants & montage PC",
+        "Diagnostic de pannes",
+        "Nettoyage & entretien",
+        "Mise à niveau mémoire / SSD"
+      ],
+      "level": "Débutant → Avancé"
+    },
+    {
+      "name": "Data & intelligence artificielle",
+      "icon": "brain",
+      "summary": "Collecter, nettoyer, analyser des données et découvrir comment fonctionnent les modèles d'IA.",
+      "activities": [
+        "Tableurs & visualisation",
+        "Python pour la donnée",
+        "Initiation au machine learning",
+        "Usage responsable de l'IA"
+      ],
+      "level": "Intermédiaire"
+    },
+    {
+      "name": "Cloud & hébergement",
+      "icon": "cloud",
+      "summary": "Publier un site, héberger des services et comprendre le fonctionnement des serveurs en ligne.",
+      "activities": [
+        "Nom de domaine & DNS",
+        "Hébergement web statique",
+        "Conteneurs & services",
+        "Surveillance et sauvegardes"
+      ],
+      "level": "Intermédiaire"
+    },
+    {
+      "name": "Bureautique & outils numériques",
+      "icon": "monitor",
+      "summary": "Maîtriser les outils du quotidien étudiant et professionnel : traitements de texte, tableurs, présentations, collaboration.",
+      "activities": [
+        "Word / LibreOffice avancé",
+        "Excel / Calc : formules & tableaux",
+        "Présentations & rapports",
+        "Travail collaboratif & productivité"
+      ],
+      "level": "Tous niveaux"
+    }
+  ],
+  "programs": [
+    {
+      "id": "ateliers",
+      "eyebrow": "Format 01",
+      "title": "Ateliers thématiques",
+      "duration": "Hebdomadaire · 2 h",
+      "level": "Tous domaines",
+      "description": "Chaque séance porte sur un sujet concret de l'informatique : configurer un réseau, sécuriser un compte, créer une base de données, assembler un PC ou développer une application.",
+      "items": [
+        "Développement web, mobile & logiciel",
+        "Réseaux, systèmes & administration",
+        "Cybersécurité & bonnes pratiques",
+        "Matériel, maintenance & bureautique"
+      ],
+      "accent": "yellow"
+    },
+    {
+      "id": "laboratoire",
+      "eyebrow": "Format 02",
+      "title": "Laboratoire & accompagnement",
+      "duration": "Hebdomadaire · libre",
+      "level": "Tous niveaux",
+      "description": "Un espace encadré pour travailler ses devoirs, ses projets scolaires ou personnels, tester du matériel et obtenir de l'aide sur un problème technique précis.",
+      "items": [
+        "Aide aux TP et devoirs d'informatique",
+        "Postes de travail et matériel mis à disposition",
+        "Dépannage PC, réseau & logiciels",
+        "Revue de projets et conseils méthode"
+      ],
+      "accent": "red"
+    },
+    {
+      "id": "mentorat",
+      "eyebrow": "Format 03",
+      "title": "Mentorat & orientation",
+      "duration": "Continu · binômes",
+      "level": "Débutants accompagnés",
+      "description": "Être guidé par un membre plus expérimenté pour choisir une voie (développement, réseaux, sécurité, systèmes, data...), progresser et construire un parcours.",
+      "items": [
+        "Découvrir les métiers de l'informatique",
+        "Choisir des ressources adaptées à son niveau",
+        "Préparer un portfolio ou un CV technique",
+        "Entraînement aux entretiens et certifications"
+      ],
+      "accent": "yellow"
+    },
+    {
+      "id": "defis",
+      "eyebrow": "Format 04",
+      "title": "Défis & soirées de partage",
+      "duration": "Trimestriel / mensuel",
+      "level": "Équipes mixtes",
+      "description": "Hackathons, défis réseau, quiz cybersécurité, démos de projets : l'occasion de mettre ses compétences à l'épreuve en équipe et de partager ses découvertes.",
+      "items": [
+        "Hackathons pluridisciplinaires (code, réseau, sécurité)",
+        "Défis de diagnostic & dépannage",
+        "Présentations de projets membres",
+        "Veille technologique & invités"
+      ],
+      "accent": "red"
+    }
+  ],
+  "roadmap": [
+    {
+      "step": "01",
+      "title": "Découvrir",
+      "text": "Viens à une séance ouverte, sans inscription obligatoire, pour visiter le club et voir les activités."
+    },
+    {
+      "step": "02",
+      "title": "Rejoindre",
+      "text": "Laisse tes coordonnées, dis-nous ce qui t'intéresse et reçois le calendrier des prochaines sessions."
+    },
+    {
+      "step": "03",
+      "title": "Explorer & pratiquer",
+      "text": "Participe à un atelier, teste plusieurs domaines et trouve un binôme de mentorat."
+    },
+    {
+      "step": "04",
+      "title": "Contribuer",
+      "text": "Aide un autre membre, anime un atelier ou propose un projet pour le club et l'école."
+    }
+  ],
+  "events": [
+    {
+      "title": "Séance d'accueil & découverte du club",
+      "date": "Prochainement",
+      "status": "À venir",
+      "type": "Rencontre",
+      "place": "ISP Mbanza Ngungu · à confirmer",
+      "description": "Présentation du CSC, de tous les domaines couverts et des premières activités. Aucun prérequis, viens comme tu es."
+    },
+    {
+      "title": "Atelier : découverte des métiers de l'informatique",
+      "date": "À annoncer",
+      "status": "À venir",
+      "type": "Atelier",
+      "place": "À annoncer",
+      "description": "Tour d'horizon concret des débouchés : développement, réseaux, sécurité, systèmes, maintenance, data et bureautique."
+    },
+    {
+      "title": "Laboratoire : montage, réseau & diagnostic PC",
+      "date": "À annoncer",
+      "status": "À venir",
+      "type": "Pratique",
+      "place": "À annoncer",
+      "description": "Une séance 100 % manipulation : brancher, configurer, tester et réparer."
+    }
+  ],
+  "pastEvents": [
+    {
+      "title": "Atelier de lancement du club",
+      "date": "À compléter",
+      "status": "Passé",
+      "type": "Rencontre",
+      "place": "ISP Mbanza Ngungu",
+      "description": "Première rencontre fondatrice : présentation des envies, des domaines et des premiers projets."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Site & identité du CSC",
+      "tag": "Web & design",
+      "status": "En cours",
+      "description": "Ce site vitrine : identité officielle, présentation des domaines et point d'entrée pour les nouveaux membres.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind"
+      ]
+    },
+    {
+      "name": "Mini-laboratoire réseau",
+      "tag": "Réseaux",
+      "status": "Idée ouverte",
+      "description": "Un poste de démonstration pour apprendre l'adressage IP, le partage de fichiers et le diagnostic réseau à l'école.",
+      "stack": [
+        "Switch",
+        "Routeur",
+        "Linux"
+      ]
+    },
+    {
+      "name": "Cellule d'aide informatique",
+      "tag": "Maintenance",
+      "status": "Idée ouverte",
+      "description": "Un créneau hebdomadaire où les membres aident étudiants et enseignants pour le matériel, les logiciels et la bureautique.",
+      "stack": [
+        "PC",
+        "Windows / Linux",
+        "Bureautique"
+      ]
+    },
+    {
+      "name": "Sensibilisation cybersécurité",
+      "tag": "Sécurité",
+      "status": "Idée ouverte",
+      "description": "Une série d'affiches et de courtes sessions sur les mots de passe, le phishing et la protection des données personnelles.",
+      "stack": [
+        "Sensibilisation",
+        "Affiches",
+        "Ateliers"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "title": "Coordination",
+      "tag": "Bureau",
+      "text": "Fixe la feuille de route, veille au bon fonctionnement du club et représente la communauté auprès de l'ISP."
+    },
+    {
+      "title": "Pôle technique & laboratoire",
+      "tag": "Bureau",
+      "text": "Prépare les ateliers tous domaines, entretient le matériel et accompagne les projets des membres."
+    },
+    {
+      "title": "Communication",
+      "tag": "Bureau",
+      "text": "Porte la voix du club, anime les réseaux et prépare les supports de diffusion et d'affichage."
+    },
+    {
+      "title": "Événements & accueil",
+      "tag": "Bureau",
+      "text": "Organise les séances, l'accueil des nouveaux et la logistique des défis et hackathons."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Faut-il déjà savoir programmer pour rejoindre le club ?",
+      "a": "Non. Le CSC couvre toute l'informatique : réseaux, matériel, sécurité, systèmes, bureautique, data et développement. Aucun prérequis n'est exigé, quel que soit le domaine qui t'intéresse."
+    },
+    {
+      "q": "Est-ce réservé aux étudiants en informatique ?",
+      "a": "Le club est né à l'ISP Mbanza Ngungu et s'adresse en priorité à sa communauté, mais tout étudiant ou passionné d'informatique est bienvenu."
+    },
+    {
+      "q": "Peut-on venir à une seule séance ?",
+      "a": "Oui. Tu peux participer ponctuellement à un atelier ou à une rencontre, puis décider de t'impliquer davantage si tu le souhaites."
+    },
+    {
+      "q": "Quel matériel faut-il ?",
+      "a": "Un ordinateur est utile pour certains ateliers, mais pas obligatoire pour commencer : les séances de découverte, de bureautique et de réseau peuvent se suivre avec le matériel du club. Les détails sont précisés avant chaque séance."
+    },
+    {
+      "q": "À quelle fréquence se réunit le club ?",
+      "a": "Un atelier hebdomadaire, un laboratoire d'accompagnement et des défis réguliers (rythme indicatif, ajusté avec les membres et l'école)."
+    },
+    {
+      "q": "Puis-je proposer un sujet d'atelier ?",
+      "a": "Oui, et c'est même encouragé : toute proposition de thème, de démonstration ou d'aide sur un domaine IT peut devenir une séance."
+    }
+  ],
+  "palette": [
+    {
+      "name": "Bleu de nuit",
+      "hex": "#011955",
+      "role": "Couleur officielle du logo",
+      "on": "light"
+    },
+    {
+      "name": "Nuit profonde",
+      "hex": "#071329",
+      "role": "Fond du site",
+      "on": "light"
+    },
+    {
+      "name": "Surface",
+      "hex": "#0D224B",
+      "role": "Cartes & panneaux",
+      "on": "light"
+    },
+    {
+      "name": "Surface 2",
+      "hex": "#132E63",
+      "role": "Élévations",
+      "on": "light"
+    },
+    {
+      "name": "Ligne",
+      "hex": "#27467F",
+      "role": "Bordures",
+      "on": "light"
+    },
+    {
+      "name": "Jaune or",
+      "hex": "#FEC202",
+      "role": "Accent principal & CTA",
+      "on": "dark"
+    },
+    {
+      "name": "Rouge",
+      "hex": "#C80702",
+      "role": "Accent officiel (logo)",
+      "on": "light"
+    },
+    {
+      "name": "Rouge clair",
+      "hex": "#FF6B61",
+      "role": "Accent lisible sur fond sombre",
+      "on": "light"
+    },
+    {
+      "name": "Blanc",
+      "hex": "#F7F9FF",
+      "role": "Texte principal & fond logo",
+      "on": "light"
+    },
+    {
+      "name": "Muette",
+      "hex": "#A9B9D8",
+      "role": "Texte secondaire",
+      "on": "light"
+    }
+  ]
+}

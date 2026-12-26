@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Icône CSC">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#0B0E17" stroke="#2A3248" stroke-width="2"/>
+  <path d="M 47 19 A 19 19 0 1 0 47 45" fill="none" stroke="#F5F7FC" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M 40 25 A 10.5 10.5 0 1 0 40 39" fill="none" stroke="#7C5CFF" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="42" y="27.5" width="6.5" height="9" rx="1.5" fill="#C6F135"/>
+</svg>

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #011955;
+  --color-ink: #071329;
+  --color-surface: #0d224b;
+  --color-surface-2: #132e63;
+  --color-line: #27467f;
+  --color-yellow: #fec202;
+  --color-red: #c80702;
+  --color-red-soft: #ff6b61;
+  --color-paper: #f7f9ff;
+  --color-muted: #a9b9d8;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+}
+
+/* Grille technique discrète, sans dégradé ni halo */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.card-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+
+.card-hover {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.card-hover:hover {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-yellow);
+}
+
+/* Bandeau d'accent à gauche, au lieu d'un halo */
+.accent-bar {
+  border-left: 4px solid var(--color-yellow);
+}
+
+/* États de focus visibles et cohérents */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
