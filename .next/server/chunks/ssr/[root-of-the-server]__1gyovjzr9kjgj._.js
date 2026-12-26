@@ -1,3 +1,0 @@
-module.exports=[39375,a=>{"use strict";let b={src:a.i(7524).default,width:64,height:64};a.s(["default",0,b])},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))},7524,a=>{a.v("/_next/static/media/icon.14c44ok3ubryh.svg"+(globalThis.NEXT_CLIENT_ASSET_SUFFIX||""))},54557,(a,b,c)=>{var d=Error("Could not parse module '[project]/src/app/programmes/page.tsx'\n\nExpected corresponding JSX closing tag for <Container>");throw d.code="MODULE_UNPARSABLE",d},46383,function(a){a.n(a.i(54557))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__1gyovjzr9kjgj._.js.map
