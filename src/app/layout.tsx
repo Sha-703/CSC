@@ -1,30 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/content/site";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-ibm-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://csc-isp-mbanza.netlify.app"),
@@ -66,11 +45,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="fr"
       data-scroll-behavior="smooth"
-      className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className="font-sans antialiased"
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col bg-gray-950 text-gray-100">
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 p-4 md:p-6 lg:p-8">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

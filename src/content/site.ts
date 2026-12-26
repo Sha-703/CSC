@@ -21,7 +21,6 @@ export type EventItem = {
 
 export const site = data.site;
 export const navigation = data.navigation;
-export const skillsMarquee = data.skillsMarquee;
 export const commitments = data.commitments;
 export const pillars = data.pillars;
 export const values = data.values;
