@@ -1,3 +1,8 @@
+/* CSC — Computer Science Club Design System */
+/* Couleurs officielles : bleu de nuit #011955, nuit profonde #071329, jaune #FEC202, rouge #C80702, blanc */
+/* Règles AGENTS.md : pas de dégradés, pas d'emoji, pas de backdrop-filter */
+/* Titres alignés à gauche, pas de géants centrés */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,79 +10,168 @@
 /* Polices système */
 html {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-style: normal;
 }
 
 body {
-  background-color: #0b0f17;
-  color: #f0f4f8;
+  background-color: #071329;
+  color: #F7F9FF;
   margin: 0;
+  line-height: 1.6;
 }
 
-/* Contexte sombre */
+/* Sélection de texte */
 ::selection {
-  background: #3b82f6;
-  color: #fff;
+  background: #FEC202;
+  color: #071329;
 }
 
 /* Conteneurs */
 .card {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #0d224b;
+  border: 1px solid #27467f;
   border-radius: 4px;
+}
+
+.card-surface {
+  background: #0d224b;
+  border: 1px solid #27467f;
+  border-radius: 4px;
+}
+
+/* États de focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #FEC202;
+  outline-offset: 2px;
+}
+
+/* En-tête */
+.site-header {
+  background: #071329;
+  border-bottom: 2px solid #FEC202;
+}
+
+/* Hiérarchie typographique */
+.text-display {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #F7F9FF;
+}
+
+.text-body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  line-height: 1.7;
+  color: #E5E7EB;
+}
+
+.text-muted {
+  color: #A9B9D8;
 }
 
 /* Boutons */
 .btn {
   display: inline-block;
-  padding: 8px 16px;
-  background: #3b82f6;
-  color: white;
+  padding: 10px 20px;
+  background: #FEC202;
+  color: #071329;
+  font-weight: 600;
   border-radius: 4px;
   text-decoration: none;
-  font-weight: 500;
+  transition: all 0.2s ease;
+  font-family: inherit;
 }
 
-/* Conteneurs */
-.card-hover {
-  background: #1e293b;
-  border: 1px solid #334155;
+.btn:hover {
+  background: #C80702;
+  color: #F7F9FF;
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #FEC202;
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* En-tête et navigation */
+.site-header .logo-img {
+  max-height: 40px;
+  width: auto;
+  transition: transform 0.2s ease;
+}
+
+.site-header .logo-img:hover {
+  transform: scale(1.05);
+}
+
+.nav-link {
+  position: relative;
+  color: #E5E7EB;
+  text-decoration: none;
+  padding: 8px 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #FEC202;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FEC202;
+  transition: width 0.2s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Badges */
+.badge-official {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: #071329;
+  border: 1px solid #FEC202;
   border-radius: 4px;
-  transition: background 0.2s;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FEC202;
+  text-transform: uppercase;
 }
 
-.card-hover:hover {
-  background: #1d4ed8;
-}
+/* Utilitaires */
+.bg-navy { background: #071329; }
+.bg-night { background: #011955; }
+.bg-yellow-official { background: #FEC202; color: #071329; }
+.text-yellow { color: #FEC202; }
+.text-red { color: #C80702; }
+.text-ink { color: #071329; }
+.text-paper { color: #F7F9FF; }
+.text-muted { color: #A9B9D8; }
 
-/* Liens */
-.link {
-  color: #3b82f6;
-  text-decoration: underline;
-  underline-offset: 4px;
-}
-
-/* Padding */
-.padding {
-  padding: 16px;
-}
-
-/* Texte */
-.text-display {
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.75rem;
-}
-
-.text-body {
-  font-size: 1rem;
-  line-height: 1.75rem;
-}
-
-/* Espace */
-.mt-8 {
-  margin-top: 2rem;
-}
-
-.mb-8 {
-  margin-bottom: 2rem;
-}
+.mt-8 { margin-top: 2rem; }
+.mb-8 { margin-bottom: 2rem; }
+.px-4 { padding: 0 1rem; }
+.px-6 { padding: 0 1.5rem; }
+.py-4 { padding: 1rem 0; }
+.py-6 { padding: 1.5rem 0; }
