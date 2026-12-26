@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { Badge, Container, SectionHeading } from "@/components/ui";
+import { Badge, ButtonLink } from "@/components/ui";
 import { programs } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -10,24 +9,19 @@ export const metadata: Metadata = {
 
 export default function ProgrammesPage() {
   return (
-    <section className="py-12 bg-night text-paper">
-      <Container className="max-w-2xl mx-auto px-4">
-        <SectionHeading
-          eyebrow="Programmes"
-          title="Formats d'apprentissage"
-          description="Ateliers thématiques et laboratoire d'accompagnement."
-        />
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {programs.map((p) => (
-            <Link key={p.id} href="/programmes" className="bg-ink rounded p-4 hover:bg-navy transition-colors">
-              <Badge tone="yellow"> {p.eyebrow} </Badge>
-              <h3 className="text-display mt-2 font-bold">{p.title}</h3>
-              <p className="text-body mt-1 leading-relaxed">{p.description}</p>
-              <p className="text-sm mt-2 text-muted">{p.duration}</p>
-            </Link>
-          ))}
-        </div>
-      </Container>
+    <section className="py-12 bg-navy text-paper">
+      <div className="max-w-2xl mx-auto px-6">
+        <h1 className="text-3xl font-bold mb-6">Programmes</h1>
+        {programs.map((p) => (
+          <div key={p.id} className="card-surface p-6 mb-6">
+            <Badge tone="red">{p.eyebrow}</Badge>
+            <h2 className="text-2xl font-bold mb-3">{p.title}</h2>
+            <p className="text-muted">{p.description}</p>
+            <p className="text-sm">{p.duration}</p>
+          </div>
+        ))}
+        <ButtonLink href="/">Retour à l'accueil</ButtonLink>
+      </div>
     </section>
   );
 }
