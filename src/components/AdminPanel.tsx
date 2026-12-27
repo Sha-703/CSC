@@ -29,12 +29,12 @@ export function AdminPanel() {
   useEffect(() => {
     fetch("/api/content")
       .then(async (r) => {
-        const json = await r.json();
-        if (!r.ok) throw new Error(json.error);
+        const json = await r.json().catch(() => null);
+        if (!r.ok || !json) throw new Error(json?.error ?? `Fonction /api/content introuvable ou en panne (code ${r.status}).`);
         setData(json);
         setStatus("");
       })
-      .catch(() => setStatus("Impossible de charger le contenu. Vérifie la configuration Netlify."));
+      .catch((e: Error) => setStatus(`Impossible de charger le contenu. ${e.message}`));
   }, []);
 
   async function publish() {

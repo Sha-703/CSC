@@ -70,7 +70,6 @@ export function SiteFooter() {
           <p className="font-mono">{site.subtitle} · {site.school}</p>
         </div>
       </div>
-      <p className="px-5 pb-6 text-center text-sm"><a href="/admin" className="text-muted underline hover:text-paper">Administration</a></p>
     </footer>
   );
 }
