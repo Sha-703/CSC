@@ -40,6 +40,10 @@
       "label": "Programmes"
     },
     {
+      "href": "/evenements",
+      "label": "Événements"
+    },
+    {
       "href": "/rejoindre",
       "label": "Rejoindre"
     }
