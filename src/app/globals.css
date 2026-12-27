@@ -68,3 +68,22 @@ summary:focus-visible {
     scroll-behavior: auto;
   }
 }
+/* Effets en réponse aux actions de l'utilisateur */
+.page-enter { animation: page-enter 0.35s ease-out; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(14px); } }
+
+main a, main button, header a, header button {
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+main a[class*="rounded"]:hover, main button:not(:disabled):hover { transform: translateY(-2px); }
+main a[class*="rounded"]:active, main button:not(:disabled):active, header button:active { transform: scale(0.95); }
+main a svg { transition: transform 0.2s ease; }
+main a:hover svg { transform: translate(3px, -3px); }
+
+/* Lignes d'événements et de programmes */
+main li, main article { transition: background-color 0.2s ease; }
+main ul > li:hover, main article:hover { background-color: rgba(255, 255, 255, 0.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
