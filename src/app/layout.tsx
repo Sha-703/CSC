@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { EventBanner } from "@/components/EventBanner";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -50,7 +49,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="flex min-h-full flex-col bg-gray-950 text-gray-100">
         <SiteHeader />
-        <EventBanner />
         <main className="flex-1 p-4 md:p-6 lg:p-8">
           {children}
         </main>
