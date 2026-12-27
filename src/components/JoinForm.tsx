@@ -40,11 +40,9 @@ export function JoinForm() {
     ].filter(Boolean);
     const body = lines.join("\n");
 
-    if (site.whatsappNumber) {
-      window.open(`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
-    } else {
-      window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent("Adhésion CSC")}&body=${encodeURIComponent(body)}`;
-    }
+    // Un lien de communauté n'accepte pas de texte prérempli : on copie le message avant d'ouvrir WhatsApp.
+    void navigator.clipboard?.writeText(body).catch(() => {});
+    window.open(site.whatsappGroup, "_blank", "noopener,noreferrer");
     setSent(true);
   }
 
@@ -54,7 +52,7 @@ export function JoinForm() {
         <p className="font-mono text-xs uppercase tracking-widest text-yellow">// formulaire d'adhésion</p>
         <h3 className="mt-2 font-display text-2xl font-bold">Dis-nous qui tu es</h3>
         <p className="mt-2 text-sm text-muted">
-          Aucune donnée n'est stockée sur ce site : le formulaire prépare un message vers WhatsApp ou l'email du club.
+          Aucune donnée n'est stockée sur ce site : ton message est copié, puis la communauté WhatsApp s'ouvre. Colle-le dans la discussion. Les autres membres pourront le voir.
         </p>
       </div>
 
