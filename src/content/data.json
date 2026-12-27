@@ -135,6 +135,7 @@
       "duration": "Hebdomadaire · 2 h",
       "level": "Tous domaines",
       "description": "Chaque séance porte sur un sujet concret : réseau, sécurité, matériel.",
+      "accent": "",
       "items": [
         "Réseau",
         "Sécurité",
@@ -148,6 +149,7 @@
       "duration": "Hebdomadaire · libre",
       "level": "Tous niveaux",
       "description": "Un espace pour travailler sur ses projets ou obtenir de l'aide.",
+      "accent": "",
       "items": [
         "Aide aux TP",
         "Matériel mis à disposition",
@@ -171,10 +173,10 @@
     {
       "title": "Séance d'accueil",
       "date": "Prochainement",
-      "status": "À venir",
       "type": "Rencontre",
       "place": "ISP Mbanza Ngungu",
-      "description": "Présentation du club et des activités."
+      "description": "Présentation du club et des activités.",
+      "status": "À venir"
     }
   ],
   "pastEvents": [],
