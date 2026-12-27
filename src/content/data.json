@@ -208,11 +208,12 @@
   ],
   "events": [
     {
-      "title": "Séance d'accueil",
-      "date": "Prochainement",
-      "type": "Rencontre",
+      "title": "Séance d'accueil des nouveaux venus",
+      "date": "Tres bientôt",
+      "type": "Rencontre et discussion",
       "place": "ISP Mbanza Ngungu",
       "description": "Présentation du club et des activités.",
+      "photo": "/photos/1798366197174.jpg",
       "status": "À venir"
     }
   ],
