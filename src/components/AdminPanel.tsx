@@ -25,6 +25,7 @@ export function AdminPanel() {
   const [tab, setTab] = useState<Key>("events");
   const [status, setStatus] = useState("Chargement…");
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
     fetch("/api/content")
@@ -39,14 +40,15 @@ export function AdminPanel() {
 
   async function publish() {
     setBusy(true);
+    setNotice(null);
     try {
       const r = await fetch("/api/content", { method: "POST", body: JSON.stringify(data) });
       const json = await r.json();
       if (!r.ok) throw new Error(json.error);
       setData((d) => d && { ...d, sha: json.sha });
-      setStatus("Publié. Le site se met à jour dans quelques minutes.");
+      setNotice({ ok: true, text: "Modifications enregistrées. Elles seront visibles sur le site dans quelques minutes." });
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : "Publication impossible.");
+      setNotice({ ok: false, text: `Rien n'a été enregistré. ${e instanceof Error ? e.message : ""}` });
     } finally {
       setBusy(false);
     }
@@ -101,6 +103,15 @@ export function AdminPanel() {
             </button>
           </div>
         </>
+      )}
+      {notice && (
+        <div
+          role={notice.ok ? "status" : "alert"}
+          className={`menu-enter fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-lg items-center gap-4 rounded-lg border-2 bg-paper p-4 text-navy ${notice.ok ? "border-[#15803d]" : "border-red"}`}
+        >
+          <p className="flex-1 font-semibold">{notice.text}</p>
+          <button type="button" onClick={() => setNotice(null)} className="rounded border border-navy px-3 py-1 text-sm">Fermer</button>
+        </div>
       )}
     </Container>
   );
