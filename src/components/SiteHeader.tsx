@@ -74,7 +74,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav className="border-t border-line bg-ink px-5 py-4 lg:hidden" aria-label="Navigation mobile">
+        <nav className="menu-enter border-t border-line bg-ink px-5 py-4 lg:hidden" aria-label="Navigation mobile">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2">
             {navigation.map((item) => (
               <Link
