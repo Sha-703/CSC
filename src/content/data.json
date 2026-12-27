@@ -129,6 +129,39 @@
         "Mise à jour"
       ],
       "level": "Débutant → Intermédiaire"
+    },
+    {
+      "name": "Matériel et maintenance",
+      "icon": "cpu",
+      "summary": "Monter, entretenir et réparer un PC.",
+      "activities": [
+        "Montage",
+        "Installation de systèmes",
+        "Diagnostic"
+      ],
+      "level": "Tous niveaux"
+    },
+    {
+      "name": "Bases de données",
+      "icon": "database",
+      "summary": "Organiser et interroger les informations.",
+      "activities": [
+        "SQL",
+        "Modélisation",
+        "Sauvegardes"
+      ],
+      "level": "Débutant → Intermédiaire"
+    },
+    {
+      "name": "Data et IA",
+      "icon": "brain",
+      "summary": "Analyser des données et utiliser l'IA.",
+      "activities": [
+        "Tableur",
+        "Python",
+        "Outils d'IA"
+      ],
+      "level": "Tous niveaux"
     }
   ],
   "programs": [

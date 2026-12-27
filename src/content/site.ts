@@ -17,6 +17,7 @@ export type EventItem = {
   type: string;
   place: string;
   description: string;
+  photo?: string;
 };
 
 export const site = data.site;

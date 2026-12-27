@@ -15,6 +15,7 @@ function clean(section: string, list: unknown) {
   if (!Array.isArray(list) || list.length > 50) throw new Error("Liste invalide.");
   return list.map((raw, i) => {
     const item: Record<string, unknown> = Object.fromEntries(FIELDS[section].map((k) => [k, text(raw?.[k])]));
+    if (section !== "programs" && /^\/photos\/[\w-]+\.jpg$/.test(String(raw?.photo))) item.photo = raw.photo;
     if (section === "programs") {
       item.id ||= `programme-${Date.now()}-${i}`;
       item.items = (Array.isArray(raw?.items) ? raw.items : []).slice(0, 30).map(text).map((s: string) => s.trim()).filter(Boolean);
@@ -64,7 +65,7 @@ export default async (req: Request) => {
   try {
     if (body.sha !== file.sha) return reply({ error: "Le contenu a changé entre-temps. Recharge la page." }, 409);
     for (const section of Object.keys(FIELDS)) data[section] = clean(section, body[section]);
-    if (!Array.isArray(body.gallery) || body.gallery.length > 30) throw new Error("Galerie invalide.");
+    if (!Array.isArray(body.gallery) || body.gallery.length > 5) throw new Error("Galerie invalide.");
     data.gallery = body.gallery
       .filter((g: { src?: unknown }) => /^\/photos\/[\w-]+\.jpg$/.test(String(g?.src)))
       .map((g: { src: string; caption?: unknown }) => ({ src: g.src, caption: text(g.caption) }));

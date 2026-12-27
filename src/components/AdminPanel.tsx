@@ -57,6 +57,10 @@ export function AdminPanel() {
   }, []);
 
   async function publish() {
+    if (data?.events.some((e) => !e.photo)) {
+      setNotice({ ok: false, text: "Rien n'a été enregistré. Ajoute une photo à chaque événement à venir." });
+      return;
+    }
     setBusy(true);
     setNotice(null);
     try {
@@ -79,7 +83,7 @@ export function AdminPanel() {
   const setList = (list: Item[]) => setData((d) => d && { ...d, [tab]: list });
   const setGallery = (change: (g: Photo[]) => Photo[]) => setData((d) => d && { ...d, gallery: change(d.gallery) });
 
-  async function addPhoto(file: File) {
+  async function addPhoto(file: File, use: (src: string) => void) {
     setBusy(true);
     setNotice(null);
     try {
@@ -89,8 +93,8 @@ export function AdminPanel() {
       const json = await r.json();
       if (!r.ok) throw new Error(json.error);
       setPreviews((p) => ({ ...p, [json.src]: url }));
-      setGallery((g) => [...g, { src: json.src, caption: "" }]);
-      setNotice({ ok: true, text: "Photo envoyée. Clique sur Publier pour l'afficher sur l'accueil." });
+      use(json.src);
+      setNotice({ ok: true, text: "Photo envoyée. Clique sur Publier pour l'enregistrer." });
     } catch (e) {
       setNotice({ ok: false, text: `Photo non ajoutée. ${e instanceof Error ? e.message : ""}` });
     } finally {
@@ -129,10 +133,10 @@ export function AdminPanel() {
                   </button>
                 </div>
               ))}
-              <label className="block text-sm sm:col-span-2">
-                Ajouter une photo
-                <input type="file" accept="image/*" disabled={busy} className={input} onChange={(e) => { const f = e.target.files?.[0]; if (f) void addPhoto(f); e.target.value = ""; }} />
-              </label>
+              {data.gallery.length < 5 && <label className="block text-sm sm:col-span-2">
+                Ajouter une photo ({data.gallery.length} sur 5)
+                <input type="file" accept="image/*" disabled={busy} className={input} onChange={(e) => { const f = e.target.files?.[0]; if (f) void addPhoto(f, (src) => setGallery((g) => [...g, { src, caption: "" }])); e.target.value = ""; }} />
+              </label>}
             </div>
           )}
           {tab !== "gallery" && data[tab].map((item, i) => (
@@ -153,6 +157,20 @@ export function AdminPanel() {
                   </label>
                 );
               })}
+              {tab !== "programs" && (
+                <label className="text-sm sm:col-span-2">
+                  Photo de l&apos;événement
+                  {item.photo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={previews[item.photo as string] ?? (item.photo as string)} alt="" className="my-2 w-48 rounded" />
+                  )}
+                  <input type="file" accept="image/*" disabled={busy} className={input} onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) void addPhoto(f, (src) => setData((d) => d && { ...d, [tab]: d[tab as Key].map((it, j) => (j === i ? { ...it, photo: src } : it)) }));
+                    e.target.value = "";
+                  }} />
+                </label>
+              )}
               <button
                 type="button"
                 className={`${button} justify-self-start`}

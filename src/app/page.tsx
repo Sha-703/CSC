@@ -39,19 +39,24 @@ export default function HomePage() {
         <p className="mt-6"><Link href="/domaines" className="underline">Tous les domaines</Link></p>
       </Container>
 
-      {gallery.length > 0 && (
-        <Container className="pb-14">
-          <h2 className={title}>En images</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.map((g) => (
-              <figure key={g.src}>
-                <Image src={g.src} alt={g.caption || "Photo du club"} width={800} height={600} unoptimized className="aspect-[4/3] w-full rounded-lg object-cover" />
-                {g.caption && <figcaption className="mt-2 text-sm text-muted">{g.caption}</figcaption>}
+      <Container className="pb-14">
+        <h2 className={title}>La vie du club</h2>
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[0, 1, 2, 3, 4].map((i) => {
+            const g = gallery[i];
+            return (
+              <figure key={i} className={`relative overflow-hidden rounded-lg bg-surface ${i === 0 ? "col-span-2 row-span-2" : ""} aspect-[4/3]`}>
+                {g ? (
+                  <Image src={g.src} alt={g.caption || "Photo du club"} fill unoptimized className="object-cover" />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-sm text-muted">Photo à venir</div>
+                )}
+                {g?.caption && <figcaption className="absolute inset-x-0 bottom-0 bg-ink/80 px-3 py-1 text-sm">{g.caption}</figcaption>}
               </figure>
-            ))}
-          </div>
-        </Container>
-      )}
+            );
+          })}
+        </div>
+      </Container>
 
       <section className="bg-paper text-navy">
         <Container className="grid gap-8 py-14 lg:grid-cols-[1fr_2fr]">
