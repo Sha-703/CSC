@@ -64,34 +64,21 @@ export function ButtonLink({
   );
 }
 
-export function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: ReactNode; description?: string }) {
+export function SectionHeading({ title, description }: { eyebrow?: string; title: ReactNode; description?: string }) {
   return (
     <div className="max-w-2xl">
-      <Badge>{eyebrow}</Badge>
-      <h2 className="mt-4 font-display text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
-      {description && <p className="mt-3 text-base leading-relaxed text-muted">{description}</p>}
+      <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+      {description && <p className="mt-3 leading-relaxed text-muted">{description}</p>}
     </div>
   );
 }
 
-export function PageHero({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  description?: string;
-}) {
+export function PageHero({ title, description }: { eyebrow?: string; title: ReactNode; description?: string }) {
   return (
-    <div className="relative border-b-2 border-yellow bg-grid">
-      <div className="absolute inset-y-0 left-0 w-1 bg-red" />
-      <Container className="py-12 sm:py-16">
-        <Badge tone="yellow">{eyebrow}</Badge>
-        <h1 className="mt-5 max-w-4xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-          {title}
-        </h1>
-        {description && <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>}
+    <div className="border-b border-line bg-navy">
+      <Container className="py-10 sm:py-14">
+        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+        {description && <p className="mt-3 max-w-2xl leading-relaxed text-muted">{description}</p>}
       </Container>
     </div>
   );

@@ -44,7 +44,6 @@ const COLLECTIONS: Record<string, { label: string; fields: Field[] }> = {
       { key: "level", label: "Niveau" },
       { key: "description", label: "Description", type: "textarea" },
       { key: "items", label: "Points (un par ligne)", type: "list" },
-      { key: "accent", label: "Couleur (yellow ou red)" },
     ],
   },
   projects: {
@@ -85,8 +84,9 @@ const COLLECTIONS: Record<string, { label: string; fields: Field[] }> = {
 };
 
 const TABS = [
+  ...["events", "pastEvents", "programs"].map((key) => ({ key, label: COLLECTIONS[key].label })),
   { key: "site", label: "Général" },
-  ...Object.entries(COLLECTIONS).map(([key, c]) => ({ key, label: c.label })),
+  ...Object.entries(COLLECTIONS).filter(([k]) => !["events", "pastEvents", "programs"].includes(k)).map(([key, c]) => ({ key, label: c.label })),
   { key: "json", label: "JSON brut" },
 ];
 
@@ -99,7 +99,7 @@ export function AdminPanel() {
   const [login, setLogin] = useState("");
   const [data, setData] = useState<Data | null>(null);
   const [sha, setSha] = useState<string | null>(null);
-  const [tab, setTab] = useState("site");
+  const [tab, setTab] = useState("events");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -170,9 +170,13 @@ export function AdminPanel() {
     setError("");
     setMessage("");
     try {
+      const programs = ((data.programs as Item[]) ?? []).map((p) => ({
+        ...p,
+        items: ((p.items as string[]) ?? []).map((l) => l.trim()).filter(Boolean),
+      }));
       const newSha = await writeContent(
         token,
-        data,
+        { ...data, programs },
         sha,
         commitMessage.trim() || "Mise à jour du contenu du site CSC",
       );
@@ -449,7 +453,9 @@ function ItemsEditor({ items, fields, onChange }: { items: Item[]; fields: Field
   const update = (index: number, key: string, value: unknown) =>
     onChange(items.map((it, i) => (i === index ? { ...it, [key]: value } : it)));
 
-  const remove = (index: number) => onChange(items.filter((_, i) => i !== index));
+  const remove = (index: number) => {
+    if (window.confirm("Supprimer cet élément ?")) onChange(items.filter((_, i) => i !== index));
+  };
   const move = (index: number, delta: number) => {
     const target = index + delta;
     if (target < 0 || target >= items.length) return;
@@ -518,7 +524,7 @@ function ItemsEditor({ items, fields, onChange }: { items: Item[]; fields: Field
                     rows={4}
                     value={Array.isArray(item[f.key]) ? (item[f.key] as string[]).join("\n") : String(item[f.key] ?? "")}
                     onChange={(e) =>
-                      update(index, f.key, e.target.value.split("\n").map((l) => l.trim()).filter(Boolean))
+                      update(index, f.key, e.target.value.split("\n"))
                     }
                     className={inputClass}
                   />
