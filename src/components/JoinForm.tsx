@@ -156,7 +156,7 @@ export function JoinForm() {
 
       {sent && (
         <p className="rounded-lg border border-yellow/40 bg-yellow/10 px-4 py-3 text-sm text-yellow" role="status">
-          Message préparé ! Si rien ne s'ouvre, écris-nous directement à {site.contactEmail}.
+          Message copié : colle-le dans la communauté WhatsApp. Si rien ne s’ouvre, écris-nous à {site.contactEmail}.
         </p>
       )}
     </form>
