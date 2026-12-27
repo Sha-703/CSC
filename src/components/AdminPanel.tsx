@@ -83,7 +83,7 @@ export function AdminPanel() {
   const setList = (list: Item[]) => setData((d) => d && { ...d, [tab]: list });
   const setGallery = (change: (g: Photo[]) => Photo[]) => setData((d) => d && { ...d, gallery: change(d.gallery) });
 
-  async function addPhoto(file: File, use: (src: string) => void) {
+  async function addPhoto(file: File, done: (src: string) => void) {
     setBusy(true);
     setNotice(null);
     try {
@@ -93,7 +93,7 @@ export function AdminPanel() {
       const json = await r.json();
       if (!r.ok) throw new Error(json.error);
       setPreviews((p) => ({ ...p, [json.src]: url }));
-      use(json.src);
+      done(json.src);
       setNotice({ ok: true, text: "Photo envoyée. Clique sur Publier pour l'enregistrer." });
     } catch (e) {
       setNotice({ ok: false, text: `Photo non ajoutée. ${e instanceof Error ? e.message : ""}` });
