@@ -19,7 +19,7 @@ Puis ouvrir http://localhost:3000
 
 Tout le contenu éditable est dans **`src/content/data.json`** (textes, 9 domaines, programmes, événements, projets, équipe, FAQ). `src/content/site.ts` le charge et le type pour les pages.
 
-**Espace administrateur caché** : **5 clics rapides sur le logo CSC** → `/admin`. On s'y connecte avec un jeton GitHub (PAT, permission `Contents: Read and write` sur `Sha-703/CSC`), stocké uniquement dans la session de l'onglet. Les modifications sont publiées directement dans `src/content/data.json` sur GitHub, ce qui déclenche le redéploiement Netlify. Guide détaillé : **`GUIDE-CONTENU.md`**.
+**Administration** : `/admin`, en accès libre, limitée aux programmes et événements. Nécessite la variable `GITHUB_TOKEN` sur Netlify (Contents : Read and write sur ce dépôt).
 
 À renseigner avant mise en ligne :
 - `site.whatsappGroup` — lien de la communauté WhatsApp (déjà renseigné)

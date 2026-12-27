@@ -1,0 +1,65 @@
+// Accès public : seules les sections programmes et événements sont modifiables.
+const URL_FILE = "https://api.github.com/repos/Sha-703/CSC/contents/src/content/data.json";
+
+const FIELDS: Record<string, string[]> = {
+  events: ["title", "date", "type", "place", "description"],
+  pastEvents: ["title", "date", "type", "place", "description"],
+  programs: ["id", "eyebrow", "title", "duration", "level", "description", "accent"],
+};
+
+const text = (v: unknown) => String(v ?? "").slice(0, 1000);
+const reply = (body: unknown, status = 200) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+function clean(section: string, list: unknown) {
+  if (!Array.isArray(list) || list.length > 50) throw new Error("Liste invalide.");
+  return list.map((raw, i) => {
+    const item: Record<string, unknown> = Object.fromEntries(FIELDS[section].map((k) => [k, text(raw?.[k])]));
+    if (section === "programs") {
+      item.id ||= `programme-${Date.now()}-${i}`;
+      item.items = (Array.isArray(raw?.items) ? raw.items : []).slice(0, 30).map(text).map((s: string) => s.trim()).filter(Boolean);
+    } else {
+      item.status = section === "events" ? "À venir" : "Passé";
+    }
+    return item;
+  });
+}
+
+export default async (req: Request) => {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return reply({ error: "La variable GITHUB_TOKEN n'est pas configurée sur Netlify." }, 500);
+  const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" };
+
+  const current = await fetch(`${URL_FILE}?ref=main`, { headers });
+  if (!current.ok) return reply({ error: `Lecture impossible (${current.status}).` }, 502);
+  const file = await current.json();
+  const data = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+
+  if (req.method === "GET") {
+    return reply({ sha: file.sha, events: data.events, pastEvents: data.pastEvents, programs: data.programs });
+  }
+  if (req.method !== "POST") return reply({ error: "Méthode non autorisée." }, 405);
+
+  try {
+    const body = await req.json();
+    if (body.sha !== file.sha) return reply({ error: "Le contenu a changé entre-temps. Recharge la page." }, 409);
+    for (const section of Object.keys(FIELDS)) data[section] = clean(section, body[section]);
+  } catch {
+    return reply({ error: "Données invalides." }, 400);
+  }
+
+  const saved = await fetch(URL_FILE, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify({
+      message: "Contenu modifié depuis l'administration",
+      content: Buffer.from(JSON.stringify(data, null, 2) + "\n").toString("base64"),
+      sha: file.sha,
+      branch: "main",
+    }),
+  });
+  if (!saved.ok) return reply({ error: `Publication impossible (${saved.status}).` }, 502);
+  return reply({ sha: (await saved.json()).content.sha });
+};
+
+export const config = { path: "/api/content" };
