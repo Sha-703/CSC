@@ -30,20 +30,44 @@ export default async (req: Request) => {
   if (!token) return reply({ error: "La variable GITHUB_TOKEN n'est pas configurée sur Netlify." }, 500);
   const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" };
 
+  // Mot de passe facultatif : actif seulement si ADMIN_PASSWORD est défini sur Netlify.
+  const password = process.env.ADMIN_PASSWORD;
+  if (req.method === "POST" && password && req.headers.get("x-password") !== encodeURIComponent(password)) {
+    return reply({ error: "Mot de passe incorrect." }, 401);
+  }
+  const body = req.method === "POST" ? await req.json().catch(() => null) : null;
+
+  if (body?.upload) {
+    const image = Buffer.from(String(body.upload), "base64");
+    if (image.length > 1_500_000 || image.subarray(0, 3).toString("hex") !== "ffd8ff") {
+      return reply({ error: "Image refusée (format ou taille)." }, 400);
+    }
+    const name = `photos/${Date.now()}.jpg`;
+    const sent = await fetch(`https://api.github.com/repos/Sha-703/CSC/contents/public/${name}`, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({ message: "Ajout d'une photo [skip netlify]", content: image.toString("base64"), branch: "main" }),
+    });
+    return sent.ok ? reply({ src: `/${name}` }) : reply({ error: `Envoi impossible (${sent.status}).` }, 502);
+  }
+
   const current = await fetch(`${URL_FILE}?ref=main`, { headers });
   if (!current.ok) return reply({ error: `Lecture impossible (${current.status}).` }, 502);
   const file = await current.json();
   const data = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
 
   if (req.method === "GET") {
-    return reply({ sha: file.sha, events: data.events, pastEvents: data.pastEvents, programs: data.programs });
+    return reply({ sha: file.sha, events: data.events, pastEvents: data.pastEvents, programs: data.programs, gallery: data.gallery ?? [] });
   }
   if (req.method !== "POST") return reply({ error: "Méthode non autorisée." }, 405);
 
   try {
-    const body = await req.json();
     if (body.sha !== file.sha) return reply({ error: "Le contenu a changé entre-temps. Recharge la page." }, 409);
     for (const section of Object.keys(FIELDS)) data[section] = clean(section, body[section]);
+    if (!Array.isArray(body.gallery) || body.gallery.length > 30) throw new Error("Galerie invalide.");
+    data.gallery = body.gallery
+      .filter((g: { src?: unknown }) => /^\/photos\/[\w-]+\.jpg$/.test(String(g?.src)))
+      .map((g: { src: string; caption?: unknown }) => ({ src: g.src, caption: text(g.caption) }));
   } catch {
     return reply({ error: "Données invalides." }, 400);
   }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EventList } from "@/components/EventList";
 import { ButtonLink, Container } from "@/components/ui";
-import { domains, events, programs, roadmap, site, values } from "@/content/site";
+import { domains, events, gallery, programs, roadmap, site, values } from "@/content/site";
 
 // Pour mettre une vraie photo : ajoute-la dans public/images et change ce chemin.
 const PHOTO = "/images/accueil.svg";
@@ -38,6 +38,20 @@ export default function HomePage() {
         </div>
         <p className="mt-6"><Link href="/domaines" className="underline">Tous les domaines</Link></p>
       </Container>
+
+      {gallery.length > 0 && (
+        <Container className="pb-14">
+          <h2 className={title}>En images</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {gallery.map((g) => (
+              <figure key={g.src}>
+                <Image src={g.src} alt={g.caption || "Photo du club"} width={800} height={600} unoptimized className="aspect-[4/3] w-full rounded-lg object-cover" />
+                {g.caption && <figcaption className="mt-2 text-sm text-muted">{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </Container>
+      )}
 
       <section className="bg-paper text-navy">
         <Container className="grid gap-8 py-14 lg:grid-cols-[1fr_2fr]">

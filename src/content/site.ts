@@ -33,3 +33,4 @@ export const projects = data.projects;
 export const roles = data.roles;
 export const faq = data.faq;
 export const palette = data.palette;
+export const gallery = data.gallery as { src: string; caption: string }[];

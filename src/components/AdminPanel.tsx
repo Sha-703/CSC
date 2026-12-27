@@ -5,7 +5,24 @@ import { Container } from "@/components/ui";
 
 type Item = Record<string, string | string[]>;
 type Key = "events" | "pastEvents" | "programs";
-type Data = Record<Key, Item[]> & { sha: string };
+type Photo = { src: string; caption: string };
+type Data = Record<Key, Item[]> & { sha: string; gallery: Photo[] };
+
+function send(body: unknown) {
+  const password = sessionStorage.getItem("csc_password") ?? "";
+  return fetch("/api/content", { method: "POST", headers: { "x-password": encodeURIComponent(password) }, body: JSON.stringify(body) });
+}
+
+// Réduit la photo avant l'envoi (1600 px maximum, JPEG).
+async function shrink(file: File) {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+  canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.8);
+}
 
 const EVENT = { title: "Titre", date: "Date et heure", type: "Type", place: "Lieu", description: "Description" };
 const SECTIONS: Record<Key, { label: string; fields: Record<string, string> }> = {
@@ -22,7 +39,8 @@ const button = "rounded border border-line px-4 py-2 text-sm font-semibold hover
 
 export function AdminPanel() {
   const [data, setData] = useState<Data | null>(null);
-  const [tab, setTab] = useState<Key>("events");
+  const [tab, setTab] = useState<Key | "gallery">("events");
+  const [previews, setPreviews] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("Chargement…");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
@@ -42,7 +60,11 @@ export function AdminPanel() {
     setBusy(true);
     setNotice(null);
     try {
-      const r = await fetch("/api/content", { method: "POST", body: JSON.stringify(data) });
+      const r = await send(data);
+      if (r.status === 401) {
+        sessionStorage.setItem("csc_password", window.prompt("Mot de passe administrateur") ?? "");
+        throw new Error("Mot de passe demandé : clique de nouveau sur Publier.");
+      }
       const json = await r.json();
       if (!r.ok) throw new Error(json.error);
       setData((d) => d && { ...d, sha: json.sha });
@@ -55,6 +77,26 @@ export function AdminPanel() {
   }
 
   const setList = (list: Item[]) => setData((d) => d && { ...d, [tab]: list });
+  const setGallery = (change: (g: Photo[]) => Photo[]) => setData((d) => d && { ...d, gallery: change(d.gallery) });
+
+  async function addPhoto(file: File) {
+    setBusy(true);
+    setNotice(null);
+    try {
+      const url = await shrink(file);
+      const r = await send({ upload: url.split(",")[1] });
+      if (r.status === 401) sessionStorage.setItem("csc_password", window.prompt("Mot de passe administrateur") ?? "");
+      const json = await r.json();
+      if (!r.ok) throw new Error(json.error);
+      setPreviews((p) => ({ ...p, [json.src]: url }));
+      setGallery((g) => [...g, { src: json.src, caption: "" }]);
+      setNotice({ ok: true, text: "Photo envoyée. Clique sur Publier pour l'afficher sur l'accueil." });
+    } catch (e) {
+      setNotice({ ok: false, text: `Photo non ajoutée. ${e instanceof Error ? e.message : ""}` });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <Container className="py-10">
@@ -68,8 +110,32 @@ export function AdminPanel() {
                 {SECTIONS[k].label}
               </button>
             ))}
+            <button type="button" aria-pressed={tab === "gallery"} onClick={() => setTab("gallery")} className={`${button} ${tab === "gallery" ? "bg-surface-2" : ""}`}>
+              Photos
+            </button>
           </div>
-          {data[tab].map((item, i) => (
+          {tab === "gallery" && (
+            <div className="mt-6 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
+              {data.gallery.map((g) => (
+                <div key={g.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={previews[g.src] ?? g.src} alt="" className="aspect-[4/3] w-full rounded object-cover" />
+                  <label className="mt-2 block text-sm">
+                    Légende
+                    <input className={input} value={g.caption} onChange={(e) => setGallery((all) => all.map((x) => (x.src === g.src ? { ...x, caption: e.target.value } : x)))} />
+                  </label>
+                  <button type="button" className={`${button} mt-2`} onClick={() => window.confirm("Retirer cette photo ?") && setGallery((all) => all.filter((x) => x.src !== g.src))}>
+                    Retirer
+                  </button>
+                </div>
+              ))}
+              <label className="block text-sm sm:col-span-2">
+                Ajouter une photo
+                <input type="file" accept="image/*" disabled={busy} className={input} onChange={(e) => { const f = e.target.files?.[0]; if (f) void addPhoto(f); e.target.value = ""; }} />
+              </label>
+            </div>
+          )}
+          {tab !== "gallery" && data[tab].map((item, i) => (
             <fieldset key={i} className="mt-6 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
               {Object.entries(SECTIONS[tab].fields).map(([key, label]) => {
                 const long = key === "description" || key === "items";
@@ -97,7 +163,7 @@ export function AdminPanel() {
             </fieldset>
           ))}
           <div className="mt-8 flex flex-wrap gap-3 border-t border-line pt-6">
-            <button type="button" className={button} onClick={() => setList([...data[tab], {}])}>Ajouter</button>
+            {tab !== "gallery" && <button type="button" className={button} onClick={() => setList([...data[tab], {}])}>Ajouter</button>}
             <button type="button" disabled={busy} onClick={publish} className="rounded bg-yellow px-5 py-2 text-sm font-semibold text-navy disabled:opacity-50">
               {busy ? "Publication…" : "Publier"}
             </button>
