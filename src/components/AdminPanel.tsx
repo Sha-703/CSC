@@ -139,6 +139,11 @@ export function AdminPanel() {
               </label>}
             </div>
           )}
+          {tab !== "gallery" && data[tab].length === 0 && (
+            <p className="mt-6 border-t border-line pt-6 text-muted">
+              Rien ici pour le moment. Clique sur le bouton ci-dessous pour remplir un nouveau formulaire{tab === "pastEvents" ? ", ou sur « Archiver » depuis un événement à venir" : ""}.
+            </p>
+          )}
           {tab !== "gallery" && data[tab].map((item, i) => (
             <fieldset key={i} className="mt-6 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
               {Object.entries(SECTIONS[tab].fields).map(([key, label]) => {
@@ -171,6 +176,18 @@ export function AdminPanel() {
                   }} />
                 </label>
               )}
+              {tab === "events" && (
+                <button
+                  type="button"
+                  className={`${button} justify-self-start`}
+                  onClick={() => {
+                    setData((d) => d && { ...d, events: d.events.filter((_, j) => j !== i), pastEvents: [item, ...d.pastEvents] });
+                    setNotice({ ok: true, text: "Événement déplacé dans les archives. Clique sur Publier pour l'enregistrer." });
+                  }}
+                >
+                  Archiver
+                </button>
+              )}
               <button
                 type="button"
                 className={`${button} justify-self-start`}
@@ -181,7 +198,7 @@ export function AdminPanel() {
             </fieldset>
           ))}
           <div className="mt-8 flex flex-wrap gap-3 border-t border-line pt-6">
-            {tab !== "gallery" && <button type="button" className={button} onClick={() => setList([...data[tab], {}])}>Ajouter</button>}
+            {tab !== "gallery" && <button type="button" className={button} onClick={() => setList([...data[tab], {}])}>{tab === "events" ? "Ajouter un événement" : tab === "pastEvents" ? "Ajouter une archive" : "Ajouter un programme"}</button>}
             <button type="button" disabled={busy} onClick={publish} className="rounded bg-yellow px-5 py-2 text-sm font-semibold text-navy disabled:opacity-50">
               {busy ? "Publication…" : "Publier"}
             </button>
